@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: app
-        image: 581797537742.dkr.ecr.us-east-1.amazonaws.com/simple-app:latest
+        image: 581797537742.dkr.ecr.us-east-1.amazonaws.com/simple-app:87863d88d2b4716d87163e6252fcbfe734ca9a65
         ports:
         - containerPort: 80
 ---
