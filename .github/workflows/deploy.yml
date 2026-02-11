@@ -16,14 +16,14 @@ jobs:
         aws-region: us-east-1
     - name: Build and push Docker image
       run: |
-        aws ecr get-login-password | docker login --username AWS --password-stdin .dkr.ecr.us-east-1.amazonaws.com
-        docker build -t .dkr.ecr.us-east-1.amazonaws.com/:${{ github.sha }} ./app
-        docker tag .dkr.ecr.us-east-1.amazonaws.com/:${{ github.sha }} .dkr.ecr.us-east-1.amazonaws.com/:latest
-        docker push .dkr.ecr.us-east-1.amazonaws.com/:${{ github.sha }}
-        docker push .dkr.ecr.us-east-1.amazonaws.com/:latest
+        aws ecr get-login-password | docker login --username AWS --password-stdin 581797537742.dkr.ecr.us-east-1.amazonaws.com
+        docker build -t 581797537742.dkr.ecr.us-east-1.amazonaws.com/simple-app:${{ github.sha }} ./app
+        docker tag 581797537742.dkr.ecr.us-east-1.amazonaws.com/simple-app:${{ github.sha }} 581797537742.dkr.ecr.us-east-1.amazonaws.com/simple-app:latest
+        docker push 581797537742.dkr.ecr.us-east-1.amazonaws.com/simple-app:${{ github.sha }}
+        docker push 581797537742.dkr.ecr.us-east-1.amazonaws.com/simple-app:latest
     - name: Update manifest
       run: |
-        sed -i "s|image: .*|image: .dkr.ecr.us-east-1.amazonaws.com/:${{ github.sha }}|g" k8s/app.yaml
+        sed -i "s|image: .*|image: 581797537742.dkr.ecr.us-east-1.amazonaws.com/simple-app:${{ github.sha }}|g" k8s/app.yaml
         git config --local user.email "action@github.com"
         git config --local user.name "GitHub Action"
         git add k8s/app.yaml
